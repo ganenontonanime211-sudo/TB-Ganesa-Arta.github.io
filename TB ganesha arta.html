@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TB Ganesha Arta</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(135deg, #007BFF, #00C851);
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .container {
+      padding: 20px;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 6px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+    button:hover { opacity: 0.85; }
+    .btn-primary {
+      background: #007BFF;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-success {
+      background: #00C851;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-danger {
+      background: #ff4444;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .item-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .item {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .item:hover { transform: translateY(-3px); }
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: none;
+      padding: 14px 24px;
+      font-size: 1.1em;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      background: #f1f1f1;
+      text-align: center;
+      font-size: 0.9em;
+      color: #555;
+    }
+    /* Animasi */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    /* Loading Spinner */
+    #loading {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      display: none;
+    }
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #007BFF;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .cart-items {
+      margin: 20px auto;
+      max-width: 400px;
+      text-align: left;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .cart-items ul { padding-left: 20px; }
+    .qty-btn {
+      padding: 4px 8px;
+      margin: 0 4px;
+      border-radius: 50%;
+      font-size: 0.9em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>TB Ganesha Arta</header>
+
+  <!-- Halaman 1 -->
+  <div id="page1" class="container">
+    <button class="btn-primary" onclick="goToPage('page2')">Lihat Item</button>
+    <br>
+    <button class="btn-success" onclick="window.open('https://wa.me/628170402325','_blank')">
+      💬 Chat via WhatsApp
+    </button>
+  </div>
+
+  <!-- Halaman 2 -->
+  <div id="page2" class="container" style="display:none;">
+    <button class="btn-danger" onclick="goToPage('page1')">◀ Kembali</button>
+    <h2>Daftar Item</h2>
+    <div class="item-list">
+      <div class="item">Item 1 <br><button class="btn-primary" onclick="addToCart('Item 1')">Pilih</button></div>
+      <div class="item">Item 2 <br><button class="btn-primary" onclick="addToCart('Item 2')">Pilih</button></div>
+      <div class="item">Item 3 <br><button class="btn-primary" onclick="addToCart('Item 3')">Pilih</button></div>
+      <div class="item">Item 4 <br><button class="btn-primary" onclick="addToCart('Item 4')">Pilih</button></div>
+      <div class="item">Item 5 <br><button class="btn-primary" onclick="addToCart('Item 5')">Pilih</button></div>
+      <div class="item">Item 6 <br><button class="btn-primary" onclick="addToCart('Item 6')">Pilih</button></div>
+      <div class="item">Item 7 <br><button class="btn-primary" onclick="addToCart('Item 7')">Pilih</button></div>
+      <div class="item">Item 8 <br><button class="btn-primary" onclick="addToCart('Item 8')">Pilih</button></div>
+      <div class="item">Item 9 <br><button class="btn-primary" onclick="addToCart('Item 9')">Pilih</button></div>
+      <div class="item">Item 10 <br><button class="btn-primary" onclick="addToCart('Item 10')">Pilih</button></div>
+    </div>
+    <button id="isiForumBtn" class="btn-success floating-btn" onclick="goToPage('page3')">Isi Forum</button>
+  </div>
+
+  <!-- Halaman 3 -->
+  <div id="page3" class="container" style="display:none;">
+    <button class="btn-danger" onclick="goToPage('page1')">◀ Kembali</button>
+    <h2>Isi Forum Pemesanan</h2>
+    <div id="cartDisplay" class="cart-items" style="display:none;">
+      <h3>Item yang dipilih:</h3>
+      <ul id="cartList"></ul>
+    </div>
+    <form id="orderForm" onsubmit="sendOrder(event)">
+      <input type="text" id="nama" placeholder="Nama Pembeli" required>
+      <input type="text" id="alamat" placeholder="Alamat Pembeli" required>
+      <textarea id="pesan" placeholder="Pesan untuk Penjual (Opsional)"></textarea>
+      <button type="submit" class="btn-primary">Kirim ke Penjual</button>
+    </form>
+    <p id="statusMsg"></p>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div id="loading"><div class="spinner"></div></div>
+
+  <!-- Footer -->
+  <footer>
+    📍 Alamat Toko: <br>
+    🕒 Jam Buka: 07.00 - 16.00 <br>
+    Selamat datang
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function showLoading() {
+      document.getElementById("loading").style.display = "flex";
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+      }, 800);
+    }
+
+    function goToPage(pageId) {
+      showLoading();
+      setTimeout(() => {
+        document.querySelectorAll(".container").forEach(p => p.style.display = "none");
+        document.getElementById(pageId).style.display = "block";
+        if (pageId === "page3") updateCartDisplay();
+      }, 800);
+    }
+
+    function addToCart(item) {
+      let found = cart.find(c => c.nama === item);
+      if (found) {
+        found.qty++;
+      } else {
+        cart.push({ nama: item, qty: 1 });
+      }
+      updateCartButton();
+    }
+
+    function changeQty(index, amount) {
+      cart[index].qty += amount;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartButton();
+      updateCartDisplay();
+    }
+
+    function updateCartButton() {
+      let btn = document.getElementById("isiForumBtn");
+      if (cart.length > 0) {
+        btn.style.display = "block";
+        btn.innerText = "Lanjut ke Forum (" + cart.length + " Item)";
+      } else {
+        btn.style.display = "none";
+      }
+    }
+
+    function updateCartDisplay() {
+      let cartDisplay = document.getElementById("cartDisplay");
+      let cartList = document.getElementById("cartList");
+      cartList.innerHTML = "";
+
+      if (cart.length > 0) {
+        cartDisplay.style.display = "block";
+        cart.forEach((item, index) => {
+          let li = document.createElement("li");
+          li.innerHTML = `${item.nama} x${item.qty} 
+            <button class="qty-btn btn-success" onclick="changeQty(${index},1)">+</button>
+            <button class="qty-btn btn-danger" onclick="changeQty(${index},-1)">-</button>`;
+          cartList.appendChild(li);
+        });
+      } else {
+        cartDisplay.style.display = "none";
+      }
+    }
+
+    function sendOrder(event) {
+      event.preventDefault();
+      showLoading();
+      setTimeout(() => {
+        let nama = document.getElementById("nama").value;
+        let alamat = document.getElementById("alamat").value;
+        let pesan = document.getElementById("pesan").value;
+        let statusMsg = document.getElementById("statusMsg");
+
+        if (nama && alamat && cart.length > 0) {
+          let cartText = cart.map(item =>
+            `- ${item.nama} x${item.qty}`
+          ).join("\n");
+
+          let message = `🛒 *Pesanan Baru*\n\n👤 Nama: ${nama}\n🏠 Alamat: ${alamat}\n\n📦 Pesanan:\n${cartText}\n\n📝 Catatan: ${pesan || "-"}\n\n🙏 Terimakasih`;
+
+          let phone = "628170402325"; // nomor WA penjual
+          let url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+          window.open(url, "_blank");
+
+          statusMsg.innerHTML = "✅ Pesanan dikirim via WhatsApp";
+        } else {
+          statusMsg.innerHTML = "❌ Mohon isi data dan pilih item sebelum mengirim.";
+        }
+      }, 800);
+    }
+  </script>
+</body>
+</html>
